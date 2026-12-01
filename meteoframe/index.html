@@ -66,7 +66,7 @@ html[lang=en] [data-en]{display:revert}
 </div></header>
 
 <main class="wrap">
-  <h1>MeteoFrame <span class="tag"><span data-ro>gratuit · 1.0</span><span data-en>free · 1.0</span></span></h1>
+  <h1>MeteoFrame <span class="tag"><span data-ro>gratuit · 1.0.1</span><span data-en>free · 1.0.1</span></span></h1>
   <p class="sub" data-ro>Ecran meteo și ramă foto pentru stația ta meteo, pe placa Waveshare cu ecran tactil de 7".</p>
   <p class="sub" data-en>A weather display and photo frame for your weather station, on the Waveshare 7" touch board.</p>
 
@@ -137,11 +137,33 @@ html[lang=en] [data-en]{display:revert}
     <p class="small" data-en>No port? Try another cable or the other USB-C port. Older Windows may need the CH343 driver. If writing won't start: hold BOOT, press RESET, release BOOT.</p>
     <h4 style="margin:14px 0 4px" data-ro>Fișiere</h4><h4 style="margin:14px 0 4px" data-en>Files</h4>
     <div class="btns">
-      <a class="btn" href="meteoframe-1.0-update.bin" download>⬇ <span data-ro>Actualizare</span><span data-en>Update</span> <small>.bin · 1,7 MB</small></a>
-      <a class="btn" href="meteoframe-1.0-full.bin" download>⬇ <span data-ro>Complet (esptool, adresa 0)</span><span data-en>Full (esptool, address 0)</span> <small>.bin · 1,8 MB</small></a>
+      <a class="btn" href="meteoframe-1.0.1-update.bin" download>⬇ <span data-ro>Actualizare</span><span data-en>Update</span> <small>.bin · 1,7 MB</small></a>
+      <a class="btn" href="meteoframe-1.0.1-full.bin" download>⬇ <span data-ro>Complet (esptool, adresa 0)</span><span data-en>Full (esptool, address 0)</span> <small>.bin · 1,8 MB</small></a>
     </div>
     <p class="small" data-ro><b>Actualizare</b>: dacă MeteoFrame merge deja, pagina de setări → Actualizare firmware → alegi fișierul. Setările și pozele rămân.</p>
     <p class="small" data-en><b>Update</b>: if MeteoFrame is already running, settings page → Firmware update → choose the file. Settings and photos are kept.</p>
+  </div>
+
+  <div class="card">
+    <h4 style="margin:0 0 6px" data-ro>Ce e nou în 1.0.1</h4><h4 style="margin:0 0 6px" data-en>What's new in 1.0.1</h4>
+    <ul data-ro>
+      <li><b>Până la 3 rețele WiFi</b> (de exemplu acasă și la țară): ecranul intră singur în cea pe care o vede.</li>
+      <li><b>Adresa fixă</b> se folosește doar dacă e din rețeaua routerului; altfel ecranul ia adresa de la router și nu mai rămâne fără internet.</li>
+      <li><b>Rezervă Wunderground</b>: dacă consola nu trimite 2–3 minute (de exemplu ecranul e în alt loc), datele vin de la Wunderground.</li>
+      <li>Pe ecranul de configurare scrie <b>de ce</b> nu s-a conectat (rețeaua nu se vede, parolă greșită...).</li>
+      <li>WiFi pe canalele 1–13 (Europa), nume de rețea cu spații, adresa 192.168.4.1 nu mai poate fi salvată greșit ca adresă fixă.</li>
+      <li>Avertisment dacă memoria de setări e plină (de exemplu placa a rulat înainte alt program).</li>
+      <li>Alte reparații: notificări care nu se mai pierd, avertizări ANM expirate ascunse, fără „nan” pe ecran, actualizare întreruptă care nu mai blochează ecranul.</li>
+    </ul>
+    <ul data-en>
+      <li><b>Up to 3 WiFi networks</b> (e.g. home and holiday house): the screen joins the one it sees.</li>
+      <li>The <b>fixed address</b> is used only if it is in the router's network; otherwise the screen takes the router's address and keeps its internet.</li>
+      <li><b>Wunderground fallback</b>: if the console sends nothing for 2–3 minutes (e.g. the screen is elsewhere), the data comes from Wunderground.</li>
+      <li>The setup screen says <b>why</b> it could not connect (network not visible, wrong password...).</li>
+      <li>WiFi on channels 1–13 (Europe), network names with spaces, 192.168.4.1 can no longer be saved by mistake as the fixed address.</li>
+      <li>A warning if the settings memory is full (e.g. the board ran another program before).</li>
+      <li>Other fixes: notifications are no longer lost, expired ANM warnings are hidden, no "nan" on screen, an interrupted update no longer freezes the screen.</li>
+    </ul>
   </div>
 
   <h2 id="cutie"><span data-ro>Cutie pentru imprimanta 3D</span><span data-en>3D-printed case</span></h2>
