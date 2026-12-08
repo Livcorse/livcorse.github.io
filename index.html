@@ -174,46 +174,40 @@ html[lang=en] [data-en]{display:revert}
   <p class="lead" data-en>Four are ready to download.</p>
 
   <!-- YO2CR CW -->
-  <article class="card" id="yo2cr-cw" data-ver="2.10.1">
-    <div class="shot"><img src="yo2cr_cw.jpg" alt="YO2CR CW 2.10.1" loading="lazy" width="1700" height="1000"></div>
+  <article class="card" id="yo2cr-cw" data-ver="2.11">
+    <div class="shot"><img src="yo2cr_cw.jpg" alt="YO2CR CW 2.11" loading="lazy" width="1700" height="1000"></div>
     <div class="body">
-      <h3>YO2CR CW <span class="cw-v">2.10.1</span> <span class="tag t-ok"><span data-ro>gata de descărcat</span><span data-en>ready to download</span></span></h3>
+      <h3>YO2CR CW <span class="cw-v">2.11</span> <span class="tag t-ok"><span data-ro>gata de descărcat</span><span data-en>ready to download</span></span></h3>
       <p class="sub" data-ro><b>YO2CR CW</b> – program de telegrafie pentru Windows, cu decodor neural, cluster și log.</p>
       <p class="sub" data-en><b>YO2CR CW</b> – a CW program for Windows, with a neural decoder, cluster and log.</p>
       <div class="cols">
         <div>
           <ul class="feat" data-ro>
-            <li><b>Decodor DeepCW</b> (rețea neurală): citește CW-ul și când semnalul e slab sau manipularea e de mână.</li>
-            <li>Comandă stația prin CAT (Hamlib inclus): VFO A/B, split, filtre, RIT/XIT, ATT, NB, DNR, APF, NOTCH, ATU.</li>
-            <li>Moduri CW, CW-R, SSB, FM și DATA, cu JTDX, JTDX_contest sau WSJT-X la alegere.</li>
-            <li>Cluster filtrat după modul în care ești, cu hartă a benzii și cascadă audio. Un clic pe spot și split-ul se pune singur.</li>
-            <li>Memorii F1–F12, log ADIF, trimitere în Log4OM, mod concurs, QRZ.</li>
-            <li>Îți arată dacă țara e nouă, neconfirmată sau confirmată, și te anunță când n-ai mai descărcat confirmările LoTW.</li>
-            <li class="cw-nou"><b>Nou în 2.10.1:</b> YO2CR CW 2.10.1: decodorul pornește din nou la toți, modele sigilate, numele rămâne YO2CR CW.</li><li><b>Din 2.10:</b> decodor mai bun (citire cu context, indicii din cluster, litere nesigure semnalate), waterfall ca pe FTDX-10, glob cu ceas și răsărit / apus, lista Căutate, memorii și ADIF separate pentru concurs, butonul „Pregătește Log4OM”.</li>
-            <li><b>Din 2.9:</b> CW din placa de sunet, pentru stațiile fără interfață de manipulare; „Învață decodorul” din QSO-urile tale, pentru toți (de la 50 de QSO-uri, rămâne doar dacă citește mai bine); setări fără repornire; butoane AM și DATA; Esc fără blocare; clustere noi (RBN, W3LPL, NC7J).</li>
-            <li><b>Din 2.8:</b> pornește pe mai multe calculatoare (componenta Microsoft e în kit, mesaj clar dacă procesorul e prea vechi); mărimea și tema de culori se schimbă pe loc, iar fereastra nu mai iese din ecran; ecran rearanjat (Tuner, STOP lângă SEND, QRZ lângă indicativ, pe SSB/DATA se ascund comenzile doar pentru CW); clic pe un indicativ din textul decodat îl pune la lucru; Ajutor → Autotest și Întrebări și discuții; corecturi la vremea {WX}, Log4OM și JTDX; toate mesajele traduse în engleză.</li>
-            <li><b>Din 2.7: decodor DeepCW îmbunătățit</b>, antrenat de YO2CR pe semnale reale de bandă: în teste, cu o treime mai puține litere greșite (de la 44% la 29%) și de 3–4 ori mai puține pe semnale bune; găsește mai multe indicative.</li>
-            <li><b>Din 2.5:</b> CW prin CAT pentru stațiile cu un singur port USB (Icom IC-7300, IC-705, IC-9700): nu mai trebuie al doilea port.</li>
-            <li><b>Din 2.4:</b> meniuri și în engleză, găsește singur porturile stației (Yaesu), caută stația după nume (ex. „746 pro”), mesaje clare la CAT, decodor DeepCW reantrenat, cu mai puține greșeli.</li>
+            <li><b>YO2CR Decoder</b> – decodor CW neural: citește Morse-ul și scrie textul pe ecran, recunoaște bine indicativele și rapoartele, iar raportul, numele și QTH-ul prinse din text intră singure în căsuțe.</li>
+            <li>Comandă stația prin CAT (Hamlib inclus): VFO A/B, split, filtre, RIT/XIT, ATT, NB, DNR, APF, NOTCH, ATU. Moduri CW, CW-R, SSB, FM, AM și DATA, cu JTDX / WSJT-X.</li>
+            <li>Manipulare CW prin CAT, port DTR, placa de sunet sau WinKeyer. Comutatorul <b>„= al lui”</b>: cât e verde, transmiți cu viteza stației decodate, QSO după QSO.</li>
+            <li>Cascadă audio ca pe ecranul FTDX-10, cu filtrul stației desenat și acord cu un clic; hartă a benzii cu spoturi din cluster și skimmer.</li>
+            <li>Ceas și glob (ora locală și UTC, zi și noapte, drumul spre stația lucrată), propagare (SFI, K, A, prognoza pe benzi), lista Căutate cu alerte.</li>
+            <li>Log ADIF propriu și legături la Log4OM, LoTW, QRZ.com, N1MM Logger+, DXKeeper; îți arată dacă țara e nouă, neconfirmată sau confirmată.</li>
+            <li>Concurs complet: memorii și log separate, scor și multiplicatori, reguli gata făcute, Call History, export Cabrillo.</li>
+            <li>Antrenament CW în difuzoarele PC-ului, ascultare pe WebSDR, actualizări automate, autotest, interfață în română sau engleză.</li>
+            <li class="cw-nou"><b>Nou în 2.11:</b> YO2CR Decoder, comutatorul „= al lui”, pornire mereu pe tot ecranul, pornire sigură și cu drivere de sunet care cad la scanare; decodorul e protejat (modele sigilate, cod compilat).</li>
           </ul>
           <ul class="feat" data-en>
-            <li><b>DeepCW decoder</b> (neural network): reads CW even when the signal is weak or the keying is by hand.</li>
-            <li>Controls the radio over CAT (Hamlib included): VFO A/B, split, filters, RIT/XIT, ATT, NB, DNR, APF, NOTCH, ATU.</li>
-            <li>CW, CW-R, SSB, FM and DATA modes, with your choice of JTDX, JTDX_contest or WSJT-X.</li>
-            <li>Cluster filtered by your current mode, with a band map and audio waterfall. Click a spot and split is set for you.</li>
-            <li>F1–F12 memories, ADIF log, sending to Log4OM, contest mode, QRZ.</li>
-            <li>Shows whether a country is new, unconfirmed or confirmed, and reminds you when your LoTW confirmations are out of date.</li>
-            <li class="cw-nou"><b>New in 2.10.1:</b> YO2CR CW 2.10.1: the decoder starts again for everyone, sealed models, the name stays YO2CR CW.</li><li><b>Since 2.10:</b> better decoder (context reading, cluster hints, uncertain letters flagged), FTDX-10-style waterfall, globe with clock and sunrise / sunset, wanted list, separate contest memories and ADIF, „Prepare Log4OM” button.</li>
-            <li><b>Since 2.9:</b> CW from the sound card, for radios without a keying interface; “Teach the decoder” from your own QSOs, for everyone (from 50 QSOs, kept only if it reads better); settings without restart; AM and DATA buttons; Esc without lock; new clusters (RBN, W3LPL, NC7J).</li>
-            <li><b>Since 2.8:</b> starts on more PCs (the Microsoft component is in the kit, a clear message when the processor is too old); size and colour theme change at once and the window no longer runs off the screen; rearranged screen (Tuner, STOP next to SEND, QRZ next to the callsign, CW-only controls hidden on SSB/DATA); click a callsign in the decoded text to work it; Help → Self-test and Questions and discussion; fixes for the {WX} weather, Log4OM and JTDX; every message translated to English.</li>
-            <li><b>Since 2.7: improved DeepCW decoder</b>, trained by YO2CR on real band signals: in tests about a third fewer wrong letters (from 44% to 29%) and 3–4 times fewer on good signals; finds more callsigns.</li>
-            <li><b>Since 2.5:</b> CW via CAT for radios with a single USB port (Icom IC-7300, IC-705, IC-9700): no second port needed.</li>
-            <li><b>Since 2.4:</b> English menus, finds the radio's COM ports by itself (Yaesu), radio search by name (e.g. “746 pro”), clear CAT messages, retrained DeepCW decoder with fewer errors.</li>
+            <li><b>YO2CR Decoder</b> – a neural CW decoder: it reads the Morse and writes the text on screen, recognises callsigns and reports well, and the report, name and QTH caught in the text go into the boxes by themselves.</li>
+            <li>Controls the radio over CAT (Hamlib included): VFO A/B, split, filters, RIT/XIT, ATT, NB, DNR, APF, NOTCH, ATU. CW, CW-R, SSB, FM, AM and DATA modes, with JTDX / WSJT-X.</li>
+            <li>CW keying through CAT, a DTR port, the sound card or a WinKeyer. The <b>„= DX”</b> switch: while it is green you send at the decoded station's speed, QSO after QSO.</li>
+            <li>Audio waterfall like the FTDX-10 display, with the radio's filter drawn and one-click tuning; band map with cluster and skimmer spots.</li>
+            <li>Clock and globe (local time and UTC, day and night, the path to the worked station), propagation (SFI, K, A, band forecast), wanted list with alerts.</li>
+            <li>Its own ADIF log and links to Log4OM, LoTW, QRZ.com, N1MM Logger+, DXKeeper; shows whether a country is new, unconfirmed or confirmed.</li>
+            <li>Full contest support: separate memories and log, score and multipliers, ready-made rulesets, Call History, Cabrillo export.</li>
+            <li>CW training in the PC speakers, WebSDR listening, automatic updates, self-test, Romanian or English interface.</li>
+            <li class="cw-nou"><b>New in 2.11:</b> YO2CR Decoder, the „= DX” switch, always starts on the whole screen, starts safely even with sound drivers that crash during the scan; the decoder is protected (sealed models, compiled code).</li>
           </ul>
           <div class="btns">
-            <a class="btn main" id="cw-kit" href="https://github.com/Livcorse/livcorse.github.io/releases/download/yo2cr-cw-2.10.1/YO2CR_CW_Setup_2.10.1.exe">⬇ <span data-ro>Descarcă kitul</span><span data-en>Download installer</span> <small>.exe · <span id="cw-mb">250</span> MB · <span class="cw-v">2.10.1</span></small></a>
-            <a class="btn" id="cw-man-ro" href="https://github.com/Livcorse/livcorse.github.io/releases/download/yo2cr-cw-2.10.1/Manual_YO2CR_CW_RO.pdf">📄 Manual RO</a>
-            <a class="btn" id="cw-man-en" href="https://github.com/Livcorse/livcorse.github.io/releases/download/yo2cr-cw-2.10.1/Manual_YO2CR_CW_EN.pdf">📄 Manual EN</a>
+            <a class="btn main" id="cw-kit" href="https://github.com/Livcorse/livcorse.github.io/releases/download/yo2cr-cw-2.11/YO2CR_CW_Setup_2.11.exe">⬇ <span data-ro>Descarcă kitul</span><span data-en>Download installer</span> <small>.exe · <span id="cw-mb">250</span> MB · <span class="cw-v">2.11</span></small></a>
+            <a class="btn" id="cw-man-ro" href="https://github.com/Livcorse/livcorse.github.io/releases/download/yo2cr-cw-2.11/Manual_YO2CR_CW_RO.pdf">📄 Manual RO</a>
+            <a class="btn" id="cw-man-en" href="https://github.com/Livcorse/livcorse.github.io/releases/download/yo2cr-cw-2.11/Manual_YO2CR_CW_EN.pdf">📄 Manual EN</a>
             <a class="btn" href="https://groups.io/g/yo2cr" target="_blank" rel="noopener">💬 <span data-ro>Discuții</span><span data-en>Discussions</span></a>
           </div>
           <a class="kofi" href="https://ko-fi.com/yo2cr" target="_blank" rel="noopener">☕ <span data-ro>Dacă îți plac programele, îmi poți oferi o cafea</span><span data-en>Support my projects on Ko-fi</span></a>
@@ -450,8 +444,8 @@ html[lang=en] [data-en]{display:revert}
   <div class="steps">
     <div class="step">
       <b data-ro>Descarcă și deschide kitul</b><b data-en>Download and open the installer</b>
-      <p data-ro>Dublu clic pe <code>YO2CR_CW_Setup_<span class="cw-v">2.10</span>.exe</code>.</p>
-      <p data-en>Double-click <code>YO2CR_CW_Setup_<span class="cw-v">2.10</span>.exe</code>.</p>
+      <p data-ro>Dublu clic pe <code>YO2CR_CW_Setup_<span class="cw-v">2.11</span>.exe</code>.</p>
+      <p data-en>Double-click <code>YO2CR_CW_Setup_<span class="cw-v">2.11</span>.exe</code>.</p>
     </div>
     <div class="step">
       <b data-ro>Apasă „Mai multe informații”</b><b data-en>Click "More info"</b>
@@ -460,8 +454,8 @@ html[lang=en] [data-en]{display:revert}
     </div>
     <div class="step">
       <b data-ro>Apoi „Rulează oricum”</b><b data-en>Then "Run anyway"</b>
-      <div class="fake" data-ro>Aplicație: YO2CR_CW_Setup_<span class="cw-v">2.10</span>.exe<br>Editor: Editor necunoscut<br><span class="k">Rulează oricum</span></div>
-      <div class="fake" data-en>App: YO2CR_CW_Setup_<span class="cw-v">2.10</span>.exe<br>Publisher: Unknown publisher<br><span class="k">Run anyway</span></div>
+      <div class="fake" data-ro>Aplicație: YO2CR_CW_Setup_<span class="cw-v">2.11</span>.exe<br>Editor: Editor necunoscut<br><span class="k">Rulează oricum</span></div>
+      <div class="fake" data-en>App: YO2CR_CW_Setup_<span class="cw-v">2.11</span>.exe<br>Publisher: Unknown publisher<br><span class="k">Run anyway</span></div>
     </div>
   </div>
   <p class="note" data-ro>Amprenta SHA-256 a kitului, ca să verifici că e cel original:<br><code class="cw-sha">FD89D2299247E6787EEC0E4658D0B9C31241FB1984AC2EF0FCDBACF16B65F9C5</code></p>
@@ -564,12 +558,10 @@ html[lang=en] [data-en]{display:revert}
     var rows=cw.slice(1).map(function(r){
       var name='YO2CR CW '+vs(ver(r.tag_name)); if(have[name])return have[name];
       var k=asset(r,KIT), v=vs(ver(r.tag_name));
-      var sro=mark(r.body,'scurt-ro')||mark(r.body,'nou-ro')||(v===staticV?staticNou.ro:'');
-      var sen=mark(r.body,'scurt-en')||mark(r.body,'nou-en')||(v===staticV?staticNou.en:'');
+      var sro='', sen='';            // 08.12.2026: older versions without details (the user's wish)
       var d=(r.published_at||'').slice(0,10).split('-').reverse().join('.');
       var tr=document.createElement('tr');tr.className='cw-old';
-      tr.innerHTML='<td>'+esc(name)+'</td><td class="d">'+esc(d)+'</td><td><span data-ro>'+esc(sro)+'</span><span data-en>'+esc(sen)+
-        '</span><br><code>SHA-256 '+esc(sha(k))+'</code></td><td><a href="'+esc(k.browser_download_url)+'">⬇ .exe · '+mb(k)+' MB</a></td>';
+      tr.innerHTML='<td>'+esc(name)+'</td><td class="d">'+esc(d)+'</td><td><code>SHA-256 '+esc(sha(k))+'</code></td><td><a href="'+esc(k.browser_download_url)+'">⬇ .exe · '+mb(k)+' MB</a></td>';
       return tr;
     });
     table.querySelectorAll('tr.cw-old').forEach(function(tr){tr.parentNode.removeChild(tr)});
