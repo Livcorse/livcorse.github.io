@@ -66,7 +66,7 @@ html[lang=en] [data-en]{display:revert}
 </div></header>
 
 <main class="wrap">
-  <h1>MeteoFrame <span class="tag"><span data-ro>gratuit · 1.0.1</span><span data-en>free · 1.0.1</span></span></h1>
+  <h1>MeteoFrame <span class="tag"><span data-ro>gratuit · 1.0.2</span><span data-en>free · 1.0.2</span></span></h1>
   <p class="sub" data-ro>Ecran meteo și ramă foto pentru stația ta meteo, pe placa Waveshare cu ecran tactil de 7".</p>
   <p class="sub" data-en>A weather display and photo frame for your weather station, on the Waveshare 7" touch board.</p>
 
@@ -100,11 +100,13 @@ html[lang=en] [data-en]{display:revert}
         <li>placa <b>Waveshare ESP32-S3-Touch-LCD-7</b> (800×480; nu varianta 7B)</li>
         <li>o stație cu <b>Customized / Ecowitt</b> în WS View Plus (Sainlogic WS3500, Ecowitt, Froggit, Misol...) sau Wunderground</li>
         <li>WiFi 2,4 GHz (sau hotspotul telefonului)</li>
+        <li>pentru <b>ÎN CASĂ</b>: termometrul Bluetooth <b>Xiaomi LYWSD03MMC</b> („Mijia Thermometer 2”, câțiva lei) cu programul gratuit <b>pvvx</b> (pașii sunt în manual)</li>
       </ul>
       <ul data-en>
         <li><b>Waveshare ESP32-S3-Touch-LCD-7</b> board (800×480; not the 7B)</li>
         <li>a station with <b>Customized / Ecowitt</b> in WS View Plus (Sainlogic WS3500, Ecowitt, Froggit, Misol...) or Wunderground</li>
         <li>2.4 GHz WiFi (or your phone's hotspot)</li>
+        <li>for <b>INSIDE</b>: a <b>Xiaomi LYWSD03MMC</b> Bluetooth thermometer ("Mijia Thermometer 2", cheap) with the free <b>pvvx</b> firmware (steps in the manual)</li>
       </ul>
     </div>
   </div>
@@ -137,15 +139,36 @@ html[lang=en] [data-en]{display:revert}
     <p class="small" data-en>No port? Try another cable or the other USB-C port. Older Windows may need the CH343 driver. If writing won't start: hold BOOT, press RESET, release BOOT.</p>
     <h4 style="margin:14px 0 4px" data-ro>Fișiere</h4><h4 style="margin:14px 0 4px" data-en>Files</h4>
     <div class="btns">
-      <a class="btn" href="meteoframe-1.0.1-update.bin" download>⬇ <span data-ro>Actualizare</span><span data-en>Update</span> <small>.bin · 1,7 MB</small></a>
-      <a class="btn" href="meteoframe-1.0.1-full.bin" download>⬇ <span data-ro>Complet (esptool, adresa 0)</span><span data-en>Full (esptool, address 0)</span> <small>.bin · 1,8 MB</small></a>
+      <a class="btn" href="meteoframe-1.0.2-update.bin" download>⬇ <span data-ro>Actualizare</span><span data-en>Update</span> <small>.bin · 1,7 MB</small></a>
+      <a class="btn" href="meteoframe-1.0.2-full.bin" download>⬇ <span data-ro>Complet (esptool, adresa 0)</span><span data-en>Full (esptool, address 0)</span> <small>.bin · 1,8 MB</small></a>
     </div>
-    <p class="small" data-ro><b>Actualizare</b>: dacă MeteoFrame merge deja, pagina de setări → Actualizare firmware → alegi fișierul. Setările și pozele rămân.</p>
-    <p class="small" data-en><b>Update</b>: if MeteoFrame is already running, settings page → Firmware update → choose the file. Settings and photos are kept.</p>
+    <p class="small" data-ro><b>Actualizare</b>: de la 1.0.2 ecranul se actualizează <b>singur</b>, noaptea. Dacă ai 1.0 sau 1.0.1: pagina de setări → Actualizare firmware → alegi fișierul de mai sus, o singură dată. Setările și pozele rămân.</p>
+    <p class="small" data-en><b>Update</b>: from 1.0.2 on, the screen updates <b>by itself</b>, at night. If you have 1.0 or 1.0.1: settings page → Firmware update → choose the file above, once. Settings and photos are kept.</p>
   </div>
 
   <div class="card">
-    <h4 style="margin:0 0 6px" data-ro>Ce e nou în 1.0.1</h4><h4 style="margin:0 0 6px" data-en>What's new in 1.0.1</h4>
+    <h4 style="margin:0 0 6px" data-ro>Ce e nou în 1.0.2</h4><h4 style="margin:0 0 6px" data-en>What's new in 1.0.2</h4>
+    <ul data-ro>
+      <li><b>Actualizare automată</b>: ecranul verifică singur pe yo2cr.ro și instalează versiunile noi noaptea (se poate opri).</li>
+      <li><b>Corecții direct de pe ecran</b>, cu butoane − / +: presiunea, temperatura și umiditatea de afară și termometrul din casă.</li>
+      <li><b>Presiunea reală de la tine</b> sub presiunea REL, calculată din altitudine când sursa nu o dă.</li>
+      <li><b>Rezervă ANM</b>: dacă consola tace, datele vin de la stația ANM din jur (România), cu anunț pe banda de jos o dată pe oră.</li>
+      <li>Temperaturile <b>verzi</b> de la 1 °C în sus și <b>roșii</b> sub zero (AFARĂ și prognoza pe 7 zile).</li>
+      <li>Abaterea presiunii consolei: doar o <b>steluță roșie</b> la PRESIUNE, nu mesaj pe bandă.</li>
+      <li>Rama foto pornește doar când apeși <b>POZE</b>.</li>
+      <li>Termometrul Bluetooth se vede mult mai repede (~30 s după pornire), ora nu mai „sare” lateral.</li>
+    </ul>
+    <ul data-en>
+      <li><b>Automatic updates</b>: the screen checks yo2cr.ro by itself and installs new versions at night (can be turned off).</li>
+      <li><b>Corrections right on the screen</b>, with − / + buttons: outdoor pressure, temperature and humidity, and the indoor thermometer.</li>
+      <li><b>The real pressure at your place</b> under the REL pressure, calculated from the altitude when the source does not give it.</li>
+      <li><b>ANM fallback</b>: if the console is silent, the data comes from the nearby ANM station (Romania), with a note on the bottom band once an hour.</li>
+      <li>Temperatures in <b>green</b> from 1 °C up and <b>red</b> below zero (OUTSIDE and the 7-day forecast).</li>
+      <li>Console pressure drift: just a <b>red asterisk</b> at PRESSURE, no band message.</li>
+      <li>The photo frame starts only when you press <b>PHOTOS</b>.</li>
+      <li>The Bluetooth thermometer shows up much faster (~30 s after start), the clock no longer shifts sideways.</li>
+    </ul>
+    <details><summary><span data-ro>Din 1.0.1</span><span data-en>From 1.0.1</span></summary>
     <ul data-ro>
       <li><b>Până la 3 rețele WiFi</b> (de exemplu acasă și la țară): ecranul intră singur în cea pe care o vede.</li>
       <li><b>Adresa fixă</b> se folosește doar dacă e din rețeaua routerului; altfel ecranul ia adresa de la router și nu mai rămâne fără internet.</li>
@@ -164,6 +187,7 @@ html[lang=en] [data-en]{display:revert}
       <li>A warning if the settings memory is full (e.g. the board ran another program before).</li>
       <li>Other fixes: notifications are no longer lost, expired ANM warnings are hidden, no "nan" on screen, an interrupted update no longer freezes the screen.</li>
     </ul>
+    </details>
   </div>
 
   <h2 id="cutie"><span data-ro>Cutie pentru imprimanta 3D</span><span data-en>3D-printed case</span></h2>

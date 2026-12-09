@@ -1,11 +1,11 @@
 {
   "name": "MeteoFrame",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
-      "parts": [{ "path": "meteoframe-1.0.1-full.bin", "offset": 0 }]
+      "parts": [{ "path": "meteoframe-1.0.2-full.bin", "offset": 0 }]
     }
   ]
 }
