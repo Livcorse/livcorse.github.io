@@ -132,6 +132,13 @@ html[lang=en] [data-en]{display:revert}
   .wrap{padding:0 16px}
   .duo{grid-template-columns:1fr}
 }
+.clip{position:relative;display:block;margin:18px 0 22px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0b1016;border:1px solid var(--line)}
+.clip img,.clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.clip .play{position:absolute;left:78%;top:52%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--red);box-shadow:0 6px 24px rgba(0,0,0,.45);transition:transform .15s}
+.clip .play:after{content:"";position:absolute;left:33px;top:24px;border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
+.clip:hover .play{transform:scale(1.08)}
+@media(max-width:600px){.clip .play{transform:scale(.7)}.clip:hover .play{transform:scale(.75)}}
+.clip-t{font-weight:600;margin:20px 0 0}
 </style>
 </head>
 <body>
@@ -180,6 +187,9 @@ html[lang=en] [data-en]{display:revert}
       <h3>YO2CR CW <span class="cw-v">3.2</span> <span class="tag t-ok"><span data-ro>gata de descărcat</span><span data-en>ready to download</span></span></h3>
       <p class="sub" data-ro><b>YO2CR CW</b> – program de telegrafie pentru Windows, cu decodor neural, cluster și log.</p>
       <p class="sub" data-en><b>YO2CR CW</b> – a CW program for Windows, with a neural decoder, cluster and log.</p>
+      <p class="clip-t" data-ro>Vezi programul la lucru: clip de 10 minute, cu subtitrare în română</p>
+      <p class="clip-t" data-en>See the program at work: a 10-minute video, with subtitles in 6 languages</p>
+      <a class="clip" id="clip-cw" href="https://youtu.be/ikTh6R_xTMg" target="_blank" rel="noopener" aria-label="YO2CR CW – video"><img src="clip_yo2cr_cw.jpg" alt="YO2CR CW – video" loading="lazy" width="1280" height="720"><span class="play"></span></a>
       <div class="cols">
         <div>
           <ul class="feat" data-ro>
@@ -570,6 +580,16 @@ html[lang=en] [data-en]{display:revert}
     if(!d)return; try{sessionStorage.setItem('cwrel',JSON.stringify({t:Date.now(),d:d}))}catch(e){} apply(d);
   }).catch(function(){});
 })();
+</script>
+<script>
+document.getElementById('clip-cw').addEventListener('click',function(e){
+  if(location.protocol==='file:'||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  var l=document.documentElement.lang==='en'?'en':'ro',f=document.createElement('iframe'),d=document.createElement('div');
+  f.src='https://www.youtube-nocookie.com/embed/ikTh6R_xTMg?autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref='+l+'&hl='+l;
+  f.title='YO2CR CW – video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  d.className='clip';d.appendChild(f);this.replaceWith(d);
+});
 </script>
 </body>
 </html>
