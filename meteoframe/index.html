@@ -56,7 +56,15 @@ esp-web-install-button [slot=activate]{display:inline-flex}
 html[lang=en] [data-ro]{display:none}
 html[lang=en] [data-en]{display:revert}
 @media (max-width:820px){.cols,.steps,.screen{grid-template-columns:1fr}.wrap{padding:0 16px}.card{padding:18px}.top-kofi .tk-long{display:none}.top-kofi .tk-short{display:inline}}
+.clip{position:relative;display:block;margin:18px 0 22px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0b1016;border:1px solid var(--line)}
+.clip img,.clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.clip .play{position:absolute;left:78%;top:52%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--red);box-shadow:0 6px 24px rgba(0,0,0,.45);transition:transform .15s}
+.clip .play:after{content:"";position:absolute;left:33px;top:24px;border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
+.clip:hover .play{transform:scale(1.08)}
+@media(max-width:600px){.clip .play{transform:scale(.7)}.clip:hover .play{transform:scale(.75)}}
+.clip-t{font-weight:600;margin:20px 0 0}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Weather Station Display + Photo Frame: MeteoFrame, free (ESP32 7-inch, Ecowitt, APRS)", "description": "MeteoFrame is a big, clear 7-inch touch display for your own weather station: Ecowitt, Sainlogic, Froggit, Misol, Ambient, Davis or Weather Underground. No weather station? It works with the forecast alone.", "thumbnailUrl": "https://yo2cr.ro/clip_meteoframe.jpg", "uploadDate": "2026-12-28", "duration": "PT8M36S", "embedUrl": "https://www.youtube.com/embed/-6Yg8wWbPxc", "contentUrl": "https://www.youtube.com/watch?v=-6Yg8wWbPxc"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -76,6 +84,10 @@ html[lang=en] [data-en]{display:revert}
     <img data-en src="ecran_en.png" alt="MeteoFrame – main page" width="800" height="480">
     <img data-en src="pronostic_en.png" alt="MeteoFrame – outlook" width="800" height="480">
   </div>
+
+  <p class="clip-t" data-ro>Vezi MeteoFrame la lucru: clip de 8 minute și jumătate, cu subtitrare în română</p>
+  <p class="clip-t" data-en>See MeteoFrame at work: an 8½-minute video, with subtitles in 6 languages</p>
+  <a class="clip" id="clip-meteo" href="https://youtu.be/-6Yg8wWbPxc" target="_blank" rel="noopener" aria-label="MeteoFrame – video"><img src="../clip_meteoframe.jpg" alt="MeteoFrame – video" loading="lazy" width="1280" height="720"><span class="play"></span></a>
 
   <div class="card cols">
     <div>
@@ -223,6 +235,16 @@ html[lang=en] [data-en]{display:revert}
   set(saved || ((navigator.language||'').toLowerCase().indexOf('ro')===0 ? 'ro' : 'en'));
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
 })();
+</script>
+<script>
+[['clip-meteo','-6Yg8wWbPxc','MeteoFrame – video']].forEach(function(c){document.getElementById(c[0]).addEventListener('click',function(e){
+  if(location.protocol==='file:'||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  var l=document.documentElement.lang==='en'?'en':'ro',f=document.createElement('iframe'),d=document.createElement('div');
+  f.src='https://www.youtube-nocookie.com/embed/'+c[1]+'?autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref='+l+'&hl='+l;
+  f.title=c[2];f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  d.className='clip';d.appendChild(f);this.replaceWith(d);
+})});
 </script>
 </body>
 </html>
