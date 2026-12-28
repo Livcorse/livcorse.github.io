@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panou DX cluster pentru radioamatori (ESP32, 7 inch), gratuit | DX Live Panel</title>
+<meta name="description" content="DX Live Panel este un panou DX cluster gratuit pentru radioamatori: spoturi DX colorate după logul tău, expediții și alerte pe un ecran tactil ESP32 de 7 inch.">
+<link rel="canonical" href="https://yo2cr.ro/panou-dx-cluster/">
+<link rel="alternate" hreflang="ro" href="https://yo2cr.ro/panou-dx-cluster/">
+<link rel="alternate" hreflang="en" href="https://yo2cr.ro/dx-cluster-display/">
+<link rel="alternate" hreflang="x-default" href="https://yo2cr.ro/dx-cluster-display/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Panou DX cluster pentru radioamatori (ESP32, 7 inch), gratuit | DX Live Panel">
+<meta property="og:description" content="DX Live Panel este un panou DX cluster gratuit pentru radioamatori: spoturi DX colorate după logul tău, expediții și alerte pe un ecran tactil ESP32 de 7 inch.">
+<meta property="og:url" content="https://yo2cr.ro/panou-dx-cluster/">
+<meta property="og:image" content="https://yo2cr.ro/clip_dx_live_panel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DX Live Panel", "applicationCategory": "UtilitiesApplication", "operatingSystem": "ESP32-S3", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Robert, YO2CR"}, "url": "https://yo2cr.ro/panou-dx-cluster/", "inLanguage": "ro", "description": "DX Live Panel este un panou DX cluster gratuit pentru radioamatori: spoturi DX colorate după logul tău, expediții și alerte pe un ecran tactil ESP32 de 7 inch.", "screenshot": "https://yo2cr.ro/dx_panel_spoturi.jpg"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Panou DX Cluster pentru radioamatori: DX Live Panel (ESP32, 7 inch) - spoturi DX, expediții, alerte", "description": "DX Live Panel este un panou DX cluster gratuit pentru radioamatori: spoturi DX colorate după logul tău, expediții și alerte pe un ecran tactil ESP32 de 7 inch.", "thumbnailUrl": "https://yo2cr.ro/clip_dx_live_panel.jpg", "uploadDate": "2026-12-28T15:30:00+02:00", "duration": "PT9M30S", "embedUrl": "https://www.youtube.com/embed/AolFWwmyZqc", "contentUrl": "https://www.youtube.com/watch?v=AolFWwmyZqc"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Este gratuit?", "acceptedAnswer": {"@type": "Answer", "text": "Da, programul este gratuit. Plătești doar placa. Dacă îți place, îmi poți oferi o cafea pe Ko-fi, dar nu ești obligat."}}, {"@type": "Question", "name": "Ce placă îmi trebuie?", "acceptedAnswer": {"@type": "Answer", "text": "Waveshare ESP32-S3-Touch-LCD-7, cu ecran tactil de 7 inch, 800×480."}}, {"@type": "Question", "name": "Merge fără calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Se leagă la WiFi și arată singur spoturile, expedițiile, vremea și alertele. Calculatorul îți trebuie doar ca să acordezi stația de pe panou."}}, {"@type": "Question", "name": "Ce stații poate acorda?", "acceptedAnswer": {"@type": "Answer", "text": "Aproximativ 40 de modele Yaesu, Icom, Kenwood, Elecraft, Xiegu și altele, prin micul program de pe calculatorul cu Windows."}}, {"@type": "Question", "name": "În ce limbi este?", "acceptedAnswer": {"@type": "Answer", "text": "Manualul este în română și engleză. Clipul are subtitrări în engleză, română, germană, franceză, spaniolă și italiană."}}]}]</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4321f'/%3E%3Cpath d='M14 40h8M28 40h22M14 26h22M42 26h8' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f7f3ea; --paper:#fffdf8; --ink:#1f2a33; --dim:#5d6a74; --line:#e3dccd;
+  --red:#b4321f; --red-soft:#f6e1dc; --green:#1f7a4a; --green-soft:#dff0e5;
+  --blue:#1d5f8a; --blue-soft:#e0edf5; --amber:#a86a00; --amber-soft:#f8ecd2;
+  --mono:"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
+a{color:var(--blue)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(247,243,234,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{font:700 20px var(--mono);letter-spacing:1px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+.nav{display:flex;gap:16px;margin-left:auto;font-size:15px}
+.nav a{color:var(--dim);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.top-kofi{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#ffe3b8;color:#5b3412;font:600 14px var(--sans);text-decoration:none;border:1px solid #f0c98e;white-space:nowrap}
+.top-kofi:hover{background:#ffd59a}
+.top-kofi .tk-short{display:none}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+.lang button{border:0;background:none;padding:6px 12px;font:600 13px var(--sans);color:var(--dim);cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{padding:64px 0 40px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 14px;letter-spacing:-.5px}
+.hero h1 span span{color:var(--red)}
+.hero p{font-size:19px;color:var(--dim);max-width:640px;margin:0 0 22px}
+.morse{font:600 15px var(--mono);color:var(--red);letter-spacing:3px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--dim)}
+
+/* project cards */
+section{padding:28px 0}
+h2{font-size:28px;margin:0 0 6px}
+.lead{color:var(--dim);margin:0 0 22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:28px;box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 24px rgba(60,40,10,.05)}
+.card .body{padding:26px 28px}
+.card h3{font-size:26px;margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tag{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.6px;padding:3px 10px;border-radius:999px}
+.t-ok{background:var(--green-soft);color:var(--green)}
+.t-gh{background:var(--blue-soft);color:var(--blue)}
+.t-wip{background:var(--amber-soft);color:var(--amber)}
+.sub{color:var(--dim);margin:0 0 16px}
+.shot{background:#e9e3d6;border-bottom:1px solid var(--line)}
+.shot img{width:100%}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:22px;background:#1c2329}
+.duo img{width:100%;border-radius:8px;aspect-ratio:1000/560;object-fit:cover;box-shadow:0 0 0 6px #0b0f12,0 6px 18px rgba(0,0,0,.5)}
+ul.feat{margin:0 0 18px;padding-left:20px}
+ul.feat li{margin:3px 0}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.box h4{margin:0 0 6px;font-size:15px}
+.box ul{margin:0;padding-left:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:15px}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn.main:hover{background:#9a2a19}
+.btn small{font-weight:400;opacity:.8}
+.btn.off{opacity:.55;pointer-events:none}
+.note{font-size:14px;color:var(--dim);margin-top:12px}
+.icon-card{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:start}
+details.old{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px;font-size:14px}
+details.old summary{cursor:pointer;color:var(--dim);font-weight:600;list-style:none}
+details.old summary::-webkit-details-marker{display:none}
+details.old summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details.old[open] summary::before{transform:rotate(90deg)}
+details.old summary:hover{color:var(--ink)}
+.oldlist{width:100%;border-collapse:collapse;margin:10px 0 6px}
+.oldlist td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.oldlist td:first-child{white-space:nowrap;font-weight:600}
+.oldlist .d{color:var(--dim);white-space:nowrap}
+.oldlist td:last-child{white-space:nowrap;padding-right:0}
+.oldlist code{font-size:11px}
+@media (max-width:820px){.oldlist td{display:block;border:0;padding:2px 0}.oldlist tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}}
+.icon{width:120px;height:120px;border-radius:24px;display:grid;place-items:center}
+
+/* smartscreen */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:8px}
+.fake{margin-top:10px;background:#1b5fa8;color:#fff;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.4}
+.fake b{display:block;font-size:15px}
+.fake .k{display:inline-block;margin-top:6px;padding:3px 10px;border:1px solid #fff;border-radius:3px}
+code{font:14px var(--mono);background:var(--bg);padding:1px 6px;border-radius:5px;border:1px solid var(--line);word-break:break-all}
+
+/* contact */
+.contact{background:var(--ink);color:#e9eef2;border-radius:18px;padding:30px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.contact h2{color:#fff}
+.contact p{margin:0;color:#b9c4cc}
+.contact .btn{background:#fff;color:var(--ink);border:0}
+.kofi{display:inline-block;margin-top:12px;font-size:14px;color:#8a5a2b;text-decoration:none;border-bottom:1px dashed #d9b48a}
+.kofi:hover{color:#6b3f17;border-bottom-style:solid}
+.contact-r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kofi-qr{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:#b9c4cc;font-size:12px}
+.kofi-qr img{width:96px;height:96px;border-radius:8px;background:#fff;padding:4px}
+.contact .kofi-btn{background:#ffe3b8;color:#5b3412}
+footer{padding:30px 0 50px;color:var(--dim);font-size:14px;text-align:center}
+footer .morse{font-size:13px}
+
+@media (max-width:820px){
+  .cols,.steps{grid-template-columns:1fr}
+  .nav{display:none}
+  .top-kofi{margin-left:auto}
+  .top-kofi .tk-long{display:none}
+  .top-kofi .tk-short{display:inline}
+  .icon-card{grid-template-columns:1fr}
+  .icon{width:84px;height:84px;border-radius:18px}
+  .card .body{padding:20px 18px}
+  .wrap{padding:0 16px}
+  .duo{grid-template-columns:1fr}
+}
+.clip{position:relative;display:block;margin:18px 0 22px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0b1016;border:1px solid var(--line)}
+.clip img,.clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.clip .play{position:absolute;left:78%;top:52%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--red);box-shadow:0 6px 24px rgba(0,0,0,.45);transition:transform .15s}
+.clip .play:after{content:"";position:absolute;left:33px;top:24px;border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
+.clip:hover .play{transform:scale(1.08)}
+@media(max-width:600px){.clip .play{transform:scale(.7)}.clip:hover .play{transform:scale(.75)}}
+.clip-t{font-weight:600;margin:20px 0 0}
+
+.pg{max-width:860px} .pg section{padding:18px 0} .pg section p{margin:0 0 12px} .pg h3{font-size:19px;margin:18px 0 4px}
+.pg .hero{padding:44px 0 10px} .pg .hero p{max-width:none} .pic{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:8px 0}
+.pg .contact{margin:24px 0} .pg .contact .main{background:var(--red);color:#fff} .olang{color:var(--dim);font-size:15px;margin-left:auto} .olang+.top-kofi{margin-left:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../"><i></i>YO2CR</a>
+<a class="olang" href="../dx-cluster-display/" hreflang="en" lang="en">English</a>
+<a class="top-kofi" href="https://ko-fi.com/yo2cr" target="_blank" rel="noopener">☕ Ko-fi</a>
+</div></header>
+<main class="wrap pg">
+<div class="hero">
+<div class="morse">-.. -..-</div>
+<h1>Panou DX cluster pentru shack</h1>
+<p>DX Live Panel este un ecran tactil de 7 inch care îți arată spoturile DX din eter și, mai ales, ce îți mai lipsește. Programul este gratuit. Cumperi doar placa.</p>
+<div class="btns"><a class="btn main" href="../#dx-live-panel">⬇ Descarcă gratuit</a><a class="btn" href="../#dx-live-panel">📄 Manual în română și engleză</a><a class="btn" href="https://groups.io/g/yo2cr" target="_blank" rel="noopener">💬 Întreabă în grup</a></div>
+</div>
+<p class="clip-t">Vezi panoul la lucru: clip de 9 minute și jumătate, cu subtitrare în română</p>
+<a class="clip" id="clip-panou" href="https://youtu.be/AolFWwmyZqc" target="_blank" rel="noopener" aria-label="DX Live Panel – video"><img src="../clip_dx_live_panel.jpg" alt="Vezi panoul la lucru: clip de 9 minute și jumătate, cu subtitrare în română" width="1280" height="720"><span class="play"></span></a>
+<section><h2>Spoturi DX colorate după logul tău</h2><p>Panoul îți citește logul din QRZ.com, LoTW, Club Log și eQSL și compară fiecare spot cu el.</p><ul class="feat"><li>Roșu: o țară pe care nu ai lucrat-o niciodată.</li><li>Portocaliu: lucrată, dar neconfirmată.</li><li>Mov: confirmată, dar nu încă pe banda aceasta.</li><li>Semn galben lat: șansă de QSL, adică o stație nouă care folosește LoTW, dintr-o țară încă neconfirmată la tine.</li></ul></section>
+<div class="pic"><img src="../dx_panel_spoturi.jpg" alt="DX Live Panel: lista de spoturi DX pe ecranul de 7 inch" loading="lazy" width="1250" height="760"></div>
+<section><h2>Ce face pentru tine</h2><ul class="feat"><li>Până la trei clustere DX deodată, cu spoturi RBN și filtre pe bandă, mod și distanță.</li><li>Alerte pentru o țară nouă pe ecran, pe telefon cu aplicația gratuită ntfy și în Morse, dacă adaugi un buzzer.</li><li>Expedițiile active azi, din calendarul NG3K, cu benzile pe care le-ai lucrat deja.</li><li>Bare care arată ce benzi sunt deschise, numărate din spoturile reale din ultimele 15 minute.</li><li>Vremea pe șapte zile și avertizare de furtună.</li></ul></section>
+<div class="pic"><img src="../dx_panel_vreme.jpg" alt="DX Live Panel: pagina de vreme" loading="lazy" width="1250" height="760"></div>
+<section><h2>Atingi un spot și stația merge acolo</h2><p>Cu un mic program pe calculatorul cu Windows, o atingere pune frecvența, modul și splitul. Împarte stația cu WSJT-X, JTDX și Log4OM. Spoturile, alertele și vremea merg și fără calculator.</p></section>
+<section><h2>Cum începi</h2><p>Cumperi placa Waveshare ESP32-S3-Touch-LCD-7, o legi la calculator cu un cablu USB și încarci programul din Chrome sau Edge. Nu ai nimic de lipit. Apoi alegi rețeaua WiFi și îți scrii indicativul și locatorul.</p></section>
+<section><h2>Întrebări și răspunsuri</h2><h3>Este gratuit?</h3><p>Da, programul este gratuit. Plătești doar placa. Dacă îți place, îmi poți oferi o cafea pe Ko-fi, dar nu ești obligat.</p><h3>Ce placă îmi trebuie?</h3><p>Waveshare ESP32-S3-Touch-LCD-7, cu ecran tactil de 7 inch, 800×480.</p><h3>Merge fără calculator?</h3><p>Da. Se leagă la WiFi și arată singur spoturile, expedițiile, vremea și alertele. Calculatorul îți trebuie doar ca să acordezi stația de pe panou.</p><h3>Ce stații poate acorda?</h3><p>Aproximativ 40 de modele Yaesu, Icom, Kenwood, Elecraft, Xiegu și altele, prin micul program de pe calculatorul cu Windows.</p><h3>În ce limbi este?</h3><p>Manualul este în română și engleză. Clipul are subtitrări în engleză, română, germană, franceză, spaniolă și italiană.</p></section>
+<div class="contact"><div><h2>Descarcă DX Live Panel</h2><p>Ultima versiune și manualul sunt pe GitHub, cu link din pagina principală.</p></div><a class="btn main" href="../#dx-live-panel">⬇ Descarcă gratuit</a></div>
+</main>
+<footer><a href="../">Toate proiectele YO2CR</a><br>© 2026 YO2CR · Liviu Robert Corseanschi</footer>
+<script>
+document.getElementById('clip-panou').addEventListener('click',function(e){
+  if(location.protocol==='file:'||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  var f=document.createElement('iframe'),d=document.createElement('div');
+  f.src='https://www.youtube-nocookie.com/embed/AolFWwmyZqc?autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref=ro&hl=ro';
+  f.title='DX Live Panel – video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  d.className='clip';d.appendChild(f);this.replaceWith(d);
+});
+</script>
+</body>
+</html>
