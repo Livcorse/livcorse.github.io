@@ -7,6 +7,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"YO2CR CW","alternateName":["YO2CR CW by YO2CR"],"applicationCategory":"UtilitiesApplication","operatingSystem":"Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Robert, YO2CR"},"url":"https://yo2cr.ro/#yo2cr-cw","description":"Free CW program for Windows with a neural Morse decoder, CAT, DX cluster and log."}</script>
 <title>YO2CR Proiecte – YO2CR CW, decodor CW neural</title>
 <meta name="description" content="Programe și aparate făcute de YO2CR pentru radioamatori: YO2CR CW – program CW cu decodor neural, CAT, cluster și log; DX Live Panel, MeteoFrame, controler de rotor.">
+<link rel="canonical" href="https://yo2cr.ro/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4321f'/%3E%3Cpath d='M14 40h8M28 40h22M14 26h22M42 26h8' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -187,6 +188,8 @@ html[lang=en] [data-en]{display:revert}
       <h3>YO2CR CW <span class="cw-v">3.2</span> <span class="tag t-ok"><span data-ro>gata de descărcat</span><span data-en>ready to download</span></span></h3>
       <p class="sub" data-ro><b>YO2CR CW</b> – program de telegrafie pentru Windows, cu decodor neural, cluster și log.</p>
       <p class="sub" data-en><b>YO2CR CW</b> – a CW program for Windows, with a neural decoder, cluster and log.</p>
+      <p data-ro><a href="decodor-cw/">Despre decodorul CW, pe scurt →</a></p>
+      <p data-en><a href="cw-decoder/">About the CW decoder, in short →</a></p>
       <p class="clip-t" data-ro>Vezi programul la lucru: clip de 10 minute, cu subtitrare în română</p>
       <p class="clip-t" data-en>See the program at work: a 10-minute video, with subtitles in 6 languages</p>
       <a class="clip" id="clip-cw" href="https://youtu.be/ikTh6R_xTMg" target="_blank" rel="noopener" aria-label="YO2CR CW – video"><img src="clip_yo2cr_cw.jpg" alt="YO2CR CW – video" loading="lazy" width="1280" height="720"><span class="play"></span></a>
@@ -507,7 +510,7 @@ html[lang=en] [data-en]{display:revert}
   function set(l){
     root.lang=l;
     btns.forEach(function(b){b.classList.toggle('on',b.dataset.set===l)});
-    document.title = l==='en' ? 'YO2CR Projects' : 'YO2CR Proiecte';
+    document.title = l==='en' ? 'YO2CR Projects – YO2CR CW, neural CW decoder' : 'YO2CR Proiecte – YO2CR CW, decodor CW neural';
     try{localStorage.setItem('lang',l)}catch(e){}
   }
   var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
