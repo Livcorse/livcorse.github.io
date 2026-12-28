@@ -281,6 +281,11 @@ html[lang=en] [data-en]{display:revert}
       <h3>DX Live Panel <span class="tag t-gh"><span data-ro>pe GitHub</span><span data-en>on GitHub</span></span></h3>
       <p class="sub" data-ro>Un ecran tactil de 7" lângă stație: spoturi DX, ora UTC, propagare, vreme și alarme.</p>
       <p class="sub" data-en>A 7" touch screen next to the radio: DX spots, UTC time, propagation, weather and alerts.</p>
+      <p data-ro><a href="panou-dx-cluster/">Despre panoul DX cluster, pe scurt →</a></p>
+      <p data-en><a href="dx-cluster-display/">About the DX cluster display, in short →</a></p>
+      <p class="clip-t" data-ro>Vezi panoul la lucru: clip de 9 minute și jumătate, cu subtitrare în română</p>
+      <p class="clip-t" data-en>See the panel at work: a 9½-minute video, with subtitles in 6 languages</p>
+      <a class="clip" id="clip-panou" href="https://youtu.be/AolFWwmyZqc" target="_blank" rel="noopener" aria-label="DX Live Panel – video"><img src="clip_dx_live_panel.jpg" alt="DX Live Panel – video" loading="lazy" width="1280" height="720"><span class="play"></span></a>
       <div class="cols">
         <div>
           <ul class="feat" data-ro>
@@ -585,14 +590,14 @@ html[lang=en] [data-en]{display:revert}
 })();
 </script>
 <script>
-document.getElementById('clip-cw').addEventListener('click',function(e){
+[['clip-cw','ikTh6R_xTMg','YO2CR CW – video'],['clip-panou','AolFWwmyZqc','DX Live Panel – video']].forEach(function(c){document.getElementById(c[0]).addEventListener('click',function(e){
   if(location.protocol==='file:'||e.ctrlKey||e.metaKey||e.shiftKey)return;
   e.preventDefault();
   var l=document.documentElement.lang==='en'?'en':'ro',f=document.createElement('iframe'),d=document.createElement('div');
-  f.src='https://www.youtube-nocookie.com/embed/ikTh6R_xTMg?autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref='+l+'&hl='+l;
-  f.title='YO2CR CW – video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  f.src='https://www.youtube-nocookie.com/embed/'+c[1]+'?autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref='+l+'&hl='+l;
+  f.title=c[2];f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
   d.className='clip';d.appendChild(f);this.replaceWith(d);
-});
+})});
 </script>
 </body>
 </html>
