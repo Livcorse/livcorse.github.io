@@ -142,6 +142,14 @@ html[lang=en] [data-en]{display:revert}
 .clip-t{font-weight:600;margin:20px 0 0}
 .hero .btns{margin-top:22px}
 .clip-m{margin:-12px 0 22px;font-size:15px}
+.an{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:34px;align-items:center;padding:26px;border-radius:18px;background:radial-gradient(600px 340px at 85% 10%,#1b4a7a,transparent 70%),radial-gradient(500px 340px at 10% 90%,#3b2a7c,transparent 70%),#0b0e28;color:#fff;margin:0 0 20px}
+.an .clip{margin:0;aspect-ratio:3/4;border-color:#33407a}
+.an .clip .play{left:50%;top:50%}
+.an h2{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px}
+.an p{color:#d5dbf5;margin:0 0 12px;font-size:18px;max-width:520px}
+.an .urare{color:#ffdf9e;font-weight:600;font-size:21px}
+.an .morse{color:#8fd3ff;letter-spacing:2px;margin-bottom:14px}
+@media (max-width:820px){.an{grid-template-columns:1fr;gap:20px;padding:18px}.an .clip{max-width:420px}}
 </style>
 </head>
 <body>
@@ -178,6 +186,24 @@ html[lang=en] [data-en]{display:revert}
   </div>
   <div class="btns"><a class="btn main" href="https://www.youtube.com/playlist?list=PLIfLnt3wk3TU" target="_blank" rel="noopener">▶ <span data-ro>Toate clipurile video</span><span data-en>Watch all the videos</span></a></div>
 </div>
+
+<!-- Revelion 2027: se ascunde singură după 15 ianuarie -->
+<div class="an" id="revelion">
+  <div>
+    <div data-ro><a class="clip" id="clip-an-ro" href="https://www.youtube.com/shorts/EuUVJuvkBoY" target="_blank" rel="noopener" aria-label="La mulți ani 2027! – video"><img src="revelion_ro.jpg" alt="La mulți ani 2027! Urare în telegrafie de la YO2CR" width="900" height="1200"><span class="play"></span></a></div>
+    <div data-en><a class="clip" id="clip-an-en" href="https://www.youtube.com/shorts/cXgOzEwjERI" target="_blank" rel="noopener" aria-label="Happy New Year 2027 – video"><img src="revelion_en.jpg" alt="Happy New Year 2027 in Morse code from YO2CR" width="900" height="1200"><span class="play"></span></a></div>
+  </div>
+  <div>
+    <h2><span data-ro>La mulți ani, 2027!</span><span data-en>Happy New Year 2027!</span></h2>
+    <p class="urare" data-ro>Un An Nou cu sănătate și propagare bună</p>
+    <p class="urare" data-en>Good health and good propagation in the New Year</p>
+    <p data-ro>Urarea din clip se aude în Morse, cu 24 WPM. O recepționezi fără să te uiți la ecran?</p>
+    <p data-en>The greeting in the video is sent in Morse at 24 WPM. Can you copy it without looking at the screen?</p>
+    <div class="morse">.... -. -.--</div>
+    <p>73 de Roby, YO2CR</p>
+  </div>
+</div>
+<script>if(Date.now()>Date.UTC(2027,0,15,22))document.getElementById('revelion').style.display='none';</script>
 
 <section id="proiecte">
   <h2><span data-ro>Proiecte</span><span data-en>Projects</span></h2>
@@ -599,13 +625,13 @@ html[lang=en] [data-en]{display:revert}
 })();
 </script>
 <script>
-[['clip-cw','ikTh6R_xTMg','YO2CR CW – video'],['clip-panou','AolFWwmyZqc','DX Live Panel – video'],['clip-meteo','-6Yg8wWbPxc','MeteoFrame – video']].forEach(function(c){document.getElementById(c[0]).addEventListener('click',function(e){
+[['clip-an-ro','EuUVJuvkBoY','La mulți ani 2027! – video'],['clip-an-en','cXgOzEwjERI','Happy New Year 2027 – video'],['clip-cw','ikTh6R_xTMg','YO2CR CW – video'],['clip-panou','AolFWwmyZqc','DX Live Panel – video'],['clip-meteo','-6Yg8wWbPxc','MeteoFrame – video']].forEach(function(c){document.getElementById(c[0]).addEventListener('click',function(e){
   if(location.protocol==='file:'||e.ctrlKey||e.metaKey||e.shiftKey)return;
   e.preventDefault();
   var l=document.documentElement.lang==='en'?'en':'ro',f=document.createElement('iframe'),d=document.createElement('div');
   f.src='https://www.youtube-nocookie.com/embed/'+c[1]+'?autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref='+l+'&hl='+l;
   f.title=c[2];f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
-  d.className='clip';d.appendChild(f);this.replaceWith(d);
+  d.className=this.className;d.appendChild(f);this.replaceWith(d);
 })});
 </script>
 </body>
