@@ -325,7 +325,7 @@ html[lang=en] [data-en]{display:revert}
             <li>Alarmă pentru țară nouă și pentru „confirmare posibilă” (stație LoTW încă neconfirmată), și pe telefon prin ntfy.</li>
             <li>Atingi un spot și stația se acordă pe el (cu programul agent pe PC).</li>
             <li>Vremea pe 7 zile și avertizările ANM pentru județul tău.</li>
-            <li>Se actualizează singur de pe internet.</li>
+            <li>Te anunță când apare o versiune nouă; o pui cu o apăsare pe ecran.</li>
           </ul>
           <ul class="feat" data-en>
             <li>Runs on the Waveshare ESP32-S3-Touch-LCD-7 board, no PC needed.</li>
@@ -333,17 +333,30 @@ html[lang=en] [data-en]{display:revert}
             <li>Alerts for a new country and for a "possible confirmation" (an unconfirmed LoTW user), also on your phone via ntfy.</li>
             <li>Tap a spot and the radio tunes to it (with the agent program on the PC).</li>
             <li>7-day weather and official weather warnings.</li>
-            <li>Updates itself over the internet.</li>
+            <li>Tells you when a new version is out; one tap on the screen installs it.</li>
           </ul>
           <div class="btns">
             <a class="btn main" href="https://github.com/Livcorse/esp32-ham-shack-display/releases/latest">⬇ <span data-ro>Ultima versiune</span><span data-en>Latest release</span></a>
             <a class="btn" href="https://github.com/Livcorse/esp32-ham-shack-display">GitHub</a>
             <a class="btn" href="https://groups.io/g/yo2cr" target="_blank" rel="noopener">💬 <span data-ro>Discuții</span><span data-en>Discussions</span></a>
           </div>
+          <div class="box" id="panou-nou" style="margin-top:16px">
+            <h4 data-ro>Nou în versiunea 2026.12.31</h4><h4 data-en>New in version 2026.12.31</h4>
+            <ul data-ro>
+              <li>O singură apăsare pe „Actualizeaza” pune și agentul de pe PC, și panoul. Setările rămân.</li>
+              <li>Dacă agentul nou nu răspunde, calculatorul revine singur la cel vechi.</li>
+              <li>Ai deja agentul pe PC? O singură dată, ia kitul nou, rulează PC\install_pc.bat și repornește Windows-ul. De aici încolo se actualizează de pe panou.</li>
+            </ul>
+            <ul data-en>
+              <li>One tap on "Update now" updates both the PC agent and the panel. Your settings stay.</li>
+              <li>If the new agent does not answer, the PC goes back to the old one by itself.</li>
+              <li>Already using the PC agent? Once only, download the new kit, run PC\install_pc.bat and restart Windows. After that, it is updated from the panel.</li>
+            </ul>
+          </div>
           <div class="box" id="panou-7b" style="margin-top:16px">
             <h4 data-ro>Versiunea pentru placa mai mare, 7B (1024×600)</h4><h4 data-en>Version for the larger 7B board (1024×600)</h4>
-            <p data-ro>Numai pentru Waveshare ESP32-S3-Touch-LCD-7B. Imaginea de 800×480 stă în mijlocul ecranului, cu margine neagră. Este prima versiune pentru această placă. Dacă o ai, scrie-mi cum merge.</p>
-            <p data-en>Only for the Waveshare ESP32-S3-Touch-LCD-7B. The 800×480 picture sits in the middle of the screen, with a black border. This is the first version for this board. If you have one, please tell me how it works.</p>
+            <p data-ro>Numai pentru Waveshare ESP32-S3-Touch-LCD-7B. Imaginea de 800×480 stă în mijlocul ecranului, cu margine neagră. Ecranul e acum mai luminos, iar luminozitatea se reglează din SETĂRI. Dacă ai placa, scrie-mi cum merge.</p>
+            <p data-en>Only for the Waveshare ESP32-S3-Touch-LCD-7B. The 800×480 picture sits in the middle of the screen, with a black border. The screen is now brighter, and the brightness can be set in SETUP. If you have this board, please tell me how it works.</p>
             <div class="btns">
               <a class="btn" href="https://github.com/Livcorse/esp32-ham-shack-display/releases/latest/download/firmware_7b.factory.bin">⬇ <span data-ro>7B: prima instalare (USB)</span><span data-en>7B: first install (USB)</span></a>
               <a class="btn" href="https://github.com/Livcorse/esp32-ham-shack-display/releases/latest/download/firmware_7b.bin">⬇ <span data-ro>7B: actualizare (WiFi)</span><span data-en>7B: update (WiFi)</span></a>
